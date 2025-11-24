@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Meme Generator</h1>
+                <p class="app-subtitle">Create custom memes with ease</p>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <main class="canvas-area">
+                <div class="upload-card">
+                    <h2 class="card-title">Choose Template or Upload</h2>
+                    <div class="templates-section">
+                        <h3 class="templates-title">Templates</h3>
+                        <div class="templates-grid" id="templatesGrid">
+                            <!-- Templates will be loaded dynamically -->
+                        </div>
+                    </div>
+                    <div class="upload-divider">
+                        <span class="divider-text">OR</span>
+                    </div>
+                    <label for="imageUpload" class="upload-area">
+                        <div class="upload-icon">↑</div>
+                        <div class="upload-text">
+                            <span class="upload-label">Upload Your Own Image</span>
+                            <span class="upload-hint">Click or drag and drop</span>
+                        </div>
+                        <input type="file" id="imageUpload" accept="image/*">
+                    </label>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <div class="canvas-placeholder" id="canvasPlaceholder">
+                        <div class="placeholder-content">
+                            <div class="placeholder-icon">🖼️</div>
+                            <p>Upload an image to get started</p>
+                        </div>
+                    </div>
+                    <div class="canvas-container hidden" id="canvasContainer">
+                        <canvas id="memeCanvas"></canvas>
+                        <div id="textBoxContainer"></div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <h2 class="card-title">Add Text</h2>
+                    
+                    <div class="control-group">
+                        <label for="textContent" class="control-label">Text Content</label>
+                        <input type="text" id="textContent" class="text-input" placeholder="Enter your meme text">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="fontSize" class="control-label">
+                            Font Size
+                            <span class="value-display" id="fontSizeValue">40</span>
+                        </label>
+                        <input type="range" id="fontSize" min="12" max="100" value="40" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="textColor" class="control-label">Text Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="textColor" value="#FFFFFF" class="color-picker">
+                            <span class="color-value" id="textColorValue">#FFFFFF</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="borderColor" class="control-label">Border Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="borderColor" value="#000000" class="color-picker">
+                            <span class="color-value" id="borderColorValue">#000000</span>
+                        </div>
+                    </div>
+
+                    <button id="addTextBtn" class="btn btn-add-text">
+                        Add Text to Canvas
+                    </button>
+                </div>
+
+                <div class="sidebar-card">
+                    <h2 class="card-title">Text Boxes</h2>
+                    <div id="textBoxesList" class="text-boxes-list">
+                        <p class="empty-message">No text boxes added yet</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <button id="downloadBtn" class="btn btn-download">
+                        <span class="download-icon">↓</span>
+                        Download Meme
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
